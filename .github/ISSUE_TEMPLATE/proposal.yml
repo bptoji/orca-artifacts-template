@@ -1,0 +1,38 @@
+name: ルールの提案
+description: フォルダ構成・命名・手順・雛形の追加や変更を提案する
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        運用ルールの変更は、テンプレートから作ったリポジトリの記録に影響することがあります。
+        既存の記録(`reqs/` / `projects/`)をどう扱うかも書いてもらえると助かります。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること・背景
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案
+      description: どのファイルの、どのルールをどう変えるか
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 既存の記録への影響
+      description: バージョンの上げ方は CHANGELOG.md の冒頭を参照
+      options:
+        - なし(文言の修正・説明の補足)
+        - 既存の記録はそのままでよい(手順や任意項目の追加)
+        - 既存の記録を直す必要がある
+        - わからない
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 検討した別の方法

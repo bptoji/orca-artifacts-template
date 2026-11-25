@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 秘密情報の漏えいなど、非公開で知らせたい問題
+    url: https://github.com/bptoji/orca-artifacts-template/security/advisories/new
+    about: 公開の Issue には書かず、Private vulnerability reporting で知らせてください。
+  - name: orca-mcp-server の不具合・要望
+    url: https://github.com/bptoji/orca-mcp-server/issues
+    about: MCP サーバー自体の問題は orca-mcp-server へお願いします。

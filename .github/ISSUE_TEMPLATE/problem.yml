@@ -1,0 +1,44 @@
+name: 手順の問題
+description: README / AGENTS.md / 雛形どおりに進めてうまくいかなかったことを報告する
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        秘密情報の漏えいや意図しない push・マージにつながる問題は、ここではなく [SECURITY.md](https://github.com/bptoji/orca-artifacts-template/blob/master/SECURITY.md) の方法で知らせてください。
+        orca-mcp-server 自体の不具合は [orca-mcp-server](https://github.com/bptoji/orca-mcp-server/issues) へお願いします。
+        Issue に貼る内容には、依頼の原文・社名・個人のメールアドレス・手元のパスなどを含めないでください。
+  - type: input
+    id: version
+    attributes:
+      label: テンプレートのバージョン
+      description: 自分のリポジトリで `git describe --tags --abbrev=0` を実行した結果
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 環境
+      description: orca-mcp-server と Orca CLI(`orca --version`)のバージョン、Commander / Worker のエージェント、OS
+      placeholder: orca-mcp-server 1.0.0 / orca 1.4.x / Commander = codex / Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 何が起きたか
+      description: どの手順(例:「AGENTS.md の手順 6」)で、何が起きたか。エラーメッセージがあれば貼ってください
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待していたこと
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 回避方法、手順の直し方の案など

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  leak-check:
+    # コミットの作者・コミッターのアドレスと、追跡しているファイルの中身を点検する。
+    # 照合パターンはリポジトリの secret(FORBIDDEN_EMAIL_PATTERN、grep -E の正規表現)に置き、
+    # ワークフローにもログにも値を出さない(一致したコミットのハッシュとファイル名だけを出す)。
+    # secret が無い実行(fork からの PR、テンプレートから作ったリポジトリなど)は点検を飛ばす。
+    name: leak check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check commit emails and file contents
+        env:
+          PATTERN: ${{ secrets.FORBIDDEN_EMAIL_PATTERN }}
+        run: |
+          if [ -z "$PATTERN" ]; then
+            echo "::notice::FORBIDDEN_EMAIL_PATTERN が無いので点検を飛ばします"
+            exit 0
+          fi
+          failed=0
+          hits=$(git log --all --format='%H %ae %ce' | grep -iE -- "$PATTERN" | cut -d' ' -f1 || true)
+          if [ -n "$hits" ]; then
+            echo "::error::禁止したアドレスのコミットがあります:"
+            echo "$hits"
+            failed=1
+          fi
+          files=$(git grep -liE -- "$PATTERN" || true)
+          if [ -n "$files" ]; then
+            echo "::error::禁止したパターンを含むファイルがあります:"
+            echo "$files"
+            failed=1
+          fi
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "OK"

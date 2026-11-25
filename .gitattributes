@@ -1,0 +1,27 @@
+# 改行コードをリポジトリ内・作業ツリーともに LF に統一する（OS や core.autocrlf の設定に依存させない）
+* text=auto eol=lf
+
+# Windows のバッチファイルは CRLF でないと正しく動かない
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# バイナリ（改行変換・差分の対象外）
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.pdf  binary
+*.zip  binary
+*.gz   binary
+*.7z   binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.mp4  binary
+*.mov  binary
+*.woff  binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
